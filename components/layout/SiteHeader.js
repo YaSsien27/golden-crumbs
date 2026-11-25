@@ -15,7 +15,7 @@ const NAV_LINK_CLASS = "inline-flex min-h-11 items-center font-medium hover:unde
 // On wider screens: everything on one row.
 export default function SiteHeader() {
   return (
-    <header className="border-b border-husk/30 bg-coconut print:hidden">
+    <header className="bg-jaggery text-cream print:hidden">
       <Container className="flex flex-wrap items-center justify-between gap-x-6 py-2">
         <Link href="/" className="inline-flex min-h-11 items-center font-display text-xl font-bold">
           Golden Crumbs

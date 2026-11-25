@@ -1,15 +1,12 @@
 import HomeHero from "@/components/home/HomeHero";
-import EarliestBakeDateBand from "@/components/home/EarliestBakeDateBand";
 import HowItWorks from "@/components/home/HowItWorks";
-import FeaturedSweets from "@/components/home/FeaturedSweets";
 
+// Home page: hero, then the three "How it works" rows.
 export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <EarliestBakeDateBand />
       <HowItWorks />
-      <FeaturedSweets />
     </>
   );
 }

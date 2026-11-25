@@ -3,6 +3,7 @@
 import { useState } from "react";
 import SearchBar from "@/components/menu/SearchBar";
 import CategoryTabs from "@/components/menu/CategoryTabs";
+import FilterToggle from "@/components/menu/FilterToggle";
 import ProductCard from "@/components/products/ProductCard";
 import ProductCardSkeleton from "@/components/products/ProductCardSkeleton";
 import AddToCartControls from "@/components/products/AddToCartControls";
@@ -12,13 +13,15 @@ import { getActiveProducts } from "@/services/productService";
 import { ALL_CATEGORIES, filterProducts, getCategories } from "@/lib/productFilters";
 
 const GRID_CLASS = "grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4";
+const FILTERS_ID = "menu-filters";
 const CARD_IMAGE_SIZES = "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw";
 
-// Search, category tabs and the grid of sweets.
+// Search (with a filter button that shows the category tabs) and the grid of sweets.
 export default function MenuBrowser() {
   const { data: products, loading, error } = useAsyncData(getActiveProducts);
   const [category, setCategory] = useState(ALL_CATEGORIES);
   const [search, setSearch] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   if (loading) {
     return (
@@ -43,8 +46,21 @@ export default function MenuBrowser() {
 
   return (
     <div className="flex flex-col gap-4">
-      <SearchBar value={search} onChange={setSearch} />
-      <CategoryTabs categories={getCategories(products)} selected={category} onSelect={setCategory} />
+      <SearchBar
+        value={search}
+        onChange={setSearch}
+        action={
+          <FilterToggle
+            open={filtersOpen}
+            active={category !== ALL_CATEGORIES}
+            onToggle={() => setFiltersOpen((isOpen) => !isOpen)}
+            controlsId={FILTERS_ID}
+          />
+        }
+      />
+      <div id={FILTERS_ID} hidden={!filtersOpen}>
+        <CategoryTabs categories={getCategories(products)} selected={category} onSelect={setCategory} />
+      </div>
 
       {visibleProducts.length === 0 ? (
         <div className="py-10 text-center">

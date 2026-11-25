@@ -9,35 +9,41 @@ Golden Crumbs is a Sri Lankan home bakery that **bakes every order fresh and sen
 post or courier**. The look comes from the bakery's own world:
 **kithul jaggery, banana leaves, golden fried sweets and a clean rice-flour counter.**
 
-- It should feel **fresh, local and homemade**, not like a chain store or a tech startup.
+- Colours follow the **70-20-10 rule**: 70% cream, 20% chocolate, 10% gold.
+  Big food photos do most of the talking.
 - Customers are mostly on **phones**. Clarity beats decoration.
-- The one memorable thing is the **"Earliest bake date" band**: a banana-leaf green strip that
-  tells customers the first date they can order for (e.g. "Order today for delivery from
-  Sat, 8 Nov"). Everything else stays calm and simple.
+- The memorable thing is the **big photos**: a brownie photo in the hero and one photo per
+  "How it works" step. Everything else stays calm and simple.
 
-## 2. Colours
+## 2. Colours (70-20-10)
 
-| Name | Hex | Use for |
-|---|---|---|
-| Jaggery | `#3A2314` | Main text, headings, dark buttons, footer |
-| Kithul Gold | `#E0A126` | Brand colour, primary buttons, active tab, cart badge, current step |
-| Banana Leaf | `#2F5D3A` | "Earliest bake date" band, success, completed steps, "Delivered" |
-| Rice Flour | `#F6F5F0` | Page background |
-| Coconut | `#FFFFFF` | Cards, inputs, modals |
-| Husk | `#8A7A6C` | Secondary text, placeholders, borders (at 30% opacity) |
-| Chili | `#B8392B` | Errors, Cancel and "Cancelled" only |
+| Share | Name | Hex | Use for |
+|---|---|---|---|
+| 70% | Cream | `#F7EFE3` | Page background |
+| 70% | Coconut | `#FFFBF5` | Cards, inputs, modals (a lighter cream) |
+| 70% | Rice Flour | `#EFE4D3` | Quiet panels, image placeholders |
+| 20% | Jaggery (chocolate) | `#3B2418` | Text, header, footer, "How it works" rows, floating cart button |
+| 20% | Husk | `#736354` | Secondary text, placeholders, borders (at 30% opacity) |
+| 10% | Kithul Gold | `#D9A441` | Primary buttons, cart badge, active tab, current step, bake-date band, step numbers |
+| 10% | Deep Gold | `#8A6418` | Gold-coloured **text** on cream (links) |
+| status | Banana Leaf | `#2F5D3A` | Success, completed steps, "Delivered" |
+| status | Chili | `#B8392B` | Errors, Cancel and "Cancelled" only |
 
 Rules:
+- Keep the balance: about 70% cream, 20% chocolate, 10% gold on every page.
+  Gold is for things to tap or notice. Never use it for large backgrounds.
 - Text on **Kithul Gold** is always **Jaggery**, never white (white fails contrast).
-- Text on **Banana Leaf** and **Jaggery** is white.
-- Chili is only for problems. Never use it for decoration.
+- Never use Kithul Gold for small text on cream; use Deep Gold instead.
+- Text on **Jaggery**, **Banana Leaf** and **Chili** is Cream or white.
+- Banana Leaf and Chili only appear in status messages.
 - No gradients. Use flat colours.
+- Printing switches to black on white (set in `globals.css`).
 
 ## 3. Typography
 
 | Role | Font (Google Fonts) | Weights |
 |---|---|---|
-| Headings, brand, prices | **Bricolage Grotesque** | 600, 700 |
+| Headings, brand, prices | **Schibsted Grotesk** | 600, 700 |
 | Body, buttons, forms | **Figtree** | 400, 500, 600 |
 | Sinhala / Tamil text (later) | **Noto Sans Sinhala / Noto Sans Tamil** | 400, 600 |
 
@@ -47,13 +53,13 @@ Type scale (mobile → desktop):
 
 | Style | Size | Font | Use |
 |---|---|---|---|
-| Display | 36px → 56px, weight 700, tight line-height (1.05) | Bricolage | Hero headline only |
-| H1 | 28px → 36px, 700 | Bricolage | Page titles |
-| H2 | 22px → 26px, 600 | Bricolage | Section titles |
-| H3 | 18px, 600 | Bricolage | Card titles, sweet names |
+| Display | 36px → 64px, weight 700, tight line-height (1.05), tight tracking | Schibsted | Hero headline only |
+| H1 | 28px → 36px, 700 | Schibsted | Page titles |
+| H2 | 22px → 26px, 600 | Schibsted | Section titles |
+| H3 | 18px, 600 | Schibsted | Card titles, sweet names |
 | Body | 16px, 400, line-height 1.55 | Figtree | Paragraphs |
 | Small | 14px, 500 | Figtree | Helper text, chips |
-| Price | 18px, 700 | Bricolage | Always shown as `Rs. 1,250` |
+| Price | 18px, 700 | Schibsted | Always shown as `Rs. 1,250` |
 
 Rules:
 - Sentence case everywhere ("Browse sweets", not "BROWSE SWEETS").
@@ -70,8 +76,11 @@ Rules:
   - Product cards and panels: 20px
   - Inputs and small boxes: 12px
   - Images inside cards: 16px
-- Shadow: only on cards and the floating cart button: `0 2px 0 rgba(58,35,20,0.08)` (a short,
-  warm "sitting on the counter" shadow). No big blurry shadows.
+- Shadow: only on cards and the floating cart button: a 1px hairline ring
+  `0 0 0 1px rgba(59,36,24,0.10)` (a faint chocolate edge) instead of a drop shadow. No big blurry shadows.
+- Generous space is part of the look: home sections use 80–112px of vertical padding.
+- Don't box everything in cards. Use cards for things you can tap (sweets, orders);
+  use open layouts with a gold top rule for plain information (e.g. "How it works").
 - Borders: 1px Husk at 30% opacity.
 
 ## 5. Layout
@@ -80,17 +89,17 @@ Mobile first. Design for a 375px-wide phone, then widen.
 
 **Landing page**
 ```
-[ Header: Golden Crumbs logo ........ cart ]
-[ Hero: big headline + one food photo      ]
-[ "Browse sweets" button                   ]
-[== Earliest bake date (Banana Leaf band) =]
-[  Order today for delivery from Sat, 8 Nov ]
-[==========================================]
-[ How it works: Order → Postage confirmed → ]
-[ Pay by bank transfer → Baked and posted   ]
-[ Featured sweets (scroll sideways)         ]
-[ Footer                                    ]
+[ Header (chocolate): Golden Crumbs logo ........ login ]
+[ Hero: "Sweets, baked fresh for your order" | big brownie photo ]
+[ How it works (chocolate section):                     ]
+[   1  Place your order        | photo: sweets chosen   ]
+[   photo: baking in the oven  | 2  Baked fresh         ]
+[   3  Packed and posted       | photo: parcel wrapped  ]
+[ Featured sweets (scroll sideways on phones)           ]
+[ Footer (chocolate)                                    ]
 ```
+On phones each step shows its photo above the text. Photos live in `public/hero.jpg` and
+`public/steps/` (order.jpg, baking.jpg, parcel.jpg); until added, a placeholder box shows.
 
 **Menu grid:** 2 columns on phones, 3 on tablets, 4 on desktop. Category tabs scroll
 sideways on mobile. The search bar sits above the tabs.
@@ -130,7 +139,7 @@ are disabled, with helper text: "Earliest date: Sat, 8 Nov".
 **Postage note:** a small Rice Flour box with Husk text wherever a total is shown before postage is known:
 "Postage depends on your location. We'll add it and send you the final total."
 
-**Payment box (My Orders, when awaiting payment):** white card with a 2px Kithul Gold border.
+**Payment box (My Orders, when awaiting payment):** Coconut card with a 2px Kithul Gold border.
 Shows sweets total, postage, **amount to pay** (Price style), bank details, the order number as
 the payment reference, and a "Send payment slip on WhatsApp" button.
 
@@ -142,7 +151,7 @@ Placed → Awaiting payment → Paid → Baking → Dispatched → Delivered.
 Done steps are Banana Leaf, the current step is Kithul Gold, upcoming steps are Husk.
 Cancelled is shown as a Chili banner instead.
 
-**Floating cart button:** Jaggery circle, bottom-right, 56px, white cart icon, Kithul Gold
+**Floating cart button:** Jaggery circle, bottom-right, 56px, Cream cart icon, Kithul Gold
 count badge. Hidden on the cart and checkout pages.
 
 **Banners:** full width, below the header.
@@ -150,7 +159,7 @@ count badge. Hidden on the cart and checkout pages.
 
 ## 7. Images
 
-- Real photos of the sweets, warm natural light, on plain or banana-leaf backgrounds.
+- Real photos of the sweets, warm natural light, on light wood, linen or banana-leaf backgrounds.
 - Always use `next/image`, square crop for cards, with a Rice Flour placeholder while loading.
 - If a sweet has no photo, show a plain Rice Flour square with the sweet's first letter in Husk.
 
@@ -186,8 +195,8 @@ These live in `app/globals.css` (added in Step 1), so they work as Tailwind clas
 
 | Token | Tailwind class examples |
 |---|---|
-| Colours | `bg-gold`, `text-jaggery`, `bg-leaf`, `bg-rice`, `bg-coconut`, `text-husk`, `text-chili`, `border-husk/30` |
-| Fonts | `font-display` (Bricolage Grotesque), `font-sans` (Figtree, the default) |
+| Colours | `bg-cream`, `bg-coconut`, `bg-jaggery`, `text-cream`, `text-jaggery`, `bg-gold`, `text-gold-deep`, `bg-leaf`, `bg-rice`, `bg-coconut`, `text-husk`, `text-chili`, `border-husk/30` |
+| Fonts | `font-display` (Schibsted Grotesk), `font-sans` (Figtree, the default) |
 | Radius | `rounded-card` (20px), `rounded-input` (12px), `rounded-full` (pills) |
 | Shadow | `shadow-counter` |
 | Motion | `animate-cart-bounce` (always pair with `motion-reduce:animate-none`) |

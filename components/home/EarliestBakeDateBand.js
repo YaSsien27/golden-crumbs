@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/dates";
 
 const DEFAULT_MESSAGE = "Every order is baked fresh for you.";
 
-// The banana-leaf band: the first date customers can order for (DESIGN.md section 1).
+// The bake-date band: the first date customers can order for (DESIGN.md section 1).
 export default function EarliestBakeDateBand() {
   const { settings } = useShopSettings();
 
@@ -16,9 +16,9 @@ export default function EarliestBakeDateBand() {
     : DEFAULT_MESSAGE;
 
   return (
-    <section className="bg-leaf text-white">
-      <Container className="py-8 text-center md:py-10">
-        <p className="font-display text-2xl font-semibold md:text-3xl">{message}</p>
+    <section className="bg-gold text-jaggery">
+      <Container className="py-10 text-center md:py-14">
+        <p className="font-display text-2xl font-bold tracking-tight md:text-4xl">{message}</p>
       </Container>
     </section>
   );

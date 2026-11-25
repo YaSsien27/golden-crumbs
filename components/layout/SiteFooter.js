@@ -8,13 +8,13 @@ const QUOTE = {
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-12 bg-jaggery text-white print:hidden">
+    <footer className="border-t border-cream/15 bg-jaggery text-cream print:hidden">
       <Container className="py-10 text-center">
         <figure>
           <blockquote className="font-display text-2xl font-semibold md:text-3xl">
             &ldquo;{QUOTE.text}&rdquo;
           </blockquote>
-          <figcaption className="mt-2 text-sm text-white/70">— {QUOTE.author}</figcaption>
+          <figcaption className="mt-2 text-sm text-cream/70">— {QUOTE.author}</figcaption>
         </figure>
       </Container>
     </footer>

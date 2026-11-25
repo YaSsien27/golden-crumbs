@@ -1,20 +1,30 @@
 @import "tailwindcss";
 
 /* Design tokens from DESIGN.md (section 2, 4 and 8).
-   Use them as Tailwind classes, e.g. bg-gold, text-jaggery, rounded-card, shadow-counter. */
+   Colours follow the 70-20-10 rule: 70% cream, 20% chocolate, 10% gold. */
 @theme {
-  --color-jaggery: #3A2314;
-  --color-gold: #E0A126;
-  --color-leaf: #2F5D3A;
-  --color-rice: #F6F5F0;
-  --color-coconut: #FFFFFF;
-  --color-husk: #8A7A6C;
-  --color-chili: #B8392B;
+  /* 70%: cream */
+  --color-cream: #F7EFE3;       /* Page background */
+  --color-coconut: #FFFBF5;     /* Cards and inputs (a lighter cream) */
+  --color-rice: #EFE4D3;        /* Quiet panels, image placeholders */
+
+  /* 20%: chocolate */
+  --color-jaggery: #3B2418;     /* Text, header, footer, "How it works" rows */
+  --color-husk: #736354;        /* Secondary text and borders */
+
+  /* 10%: gold */
+  --color-gold: #D9A441;        /* Buttons, cart badge, bake-date band, step numbers */
+  --color-gold-deep: #8A6418;   /* Gold text on cream (passes contrast) */
+
+  /* Status colours (only for status messages) */
+  --color-leaf: #2F5D3A;        /* Success, done steps, "Delivered" */
+  --color-chili: #B8392B;       /* Errors and cancel only */
 
   --radius-card: 20px;
   --radius-input: 12px;
 
-  --shadow-counter: 0 2px 0 rgba(58, 35, 20, 0.08);
+  /* A faint chocolate hairline instead of a drop shadow */
+  --shadow-counter: 0 0 0 1px rgba(59, 36, 24, 0.10);
 
   --animate-cart-bounce: cart-bounce 300ms ease-out;
   @keyframes cart-bounce {
@@ -25,12 +35,12 @@
 
 /* Fonts are loaded in app/layout.js; "inline" makes the classes use them directly. */
 @theme inline {
-  --font-display: var(--font-bricolage), sans-serif;
-  --font-sans: var(--font-figtree), sans-serif;
+  --font-display: var(--font-display-face), sans-serif;
+  --font-sans: var(--font-body-face), sans-serif;
 }
 
 body {
-  background: var(--color-rice);
+  background: var(--color-cream);
   color: var(--color-jaggery);
 }
 
@@ -38,4 +48,12 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-jaggery);
   outline-offset: 2px;
+}
+
+/* Printing (e.g. the baking list): plain black on white to save ink */
+@media print {
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
 }

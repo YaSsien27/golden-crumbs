@@ -1,6 +1,5 @@
 import Container from "@/components/layout/Container";
 import MenuBrowser from "@/components/menu/MenuBrowser";
-import { PageTitle } from "@/components/ui/Headings";
 
 export const metadata = {
   title: "Menu | Golden Crumbs",
@@ -8,12 +7,10 @@ export const metadata = {
 
 export default function MenuPage() {
   return (
-    <Container className="py-10 md:py-14">
-      <PageTitle>Our sweets</PageTitle>
-      <p className="mt-2 text-husk">Everything is baked fresh for your order.</p>
-      <div className="mt-6">
-        <MenuBrowser />
-      </div>
+    <Container className="py-8 md:py-12">
+      {/* Hidden heading: screen readers still announce the page, but nothing shows on screen */}
+      <h1 className="sr-only">Menu</h1>
+      <MenuBrowser />
     </Container>
   );
 }

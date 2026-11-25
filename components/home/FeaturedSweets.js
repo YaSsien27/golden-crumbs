@@ -17,15 +17,15 @@ export default function FeaturedSweets() {
 
   return (
     <section>
-      <Container className="pb-4">
+      <Container className="py-20 md:py-28">
         <div className="flex items-end justify-between gap-4">
           <SectionTitle>From our kitchen</SectionTitle>
-          <Link href="/menu" className="font-semibold underline">
+          <Link href="/menu" className="font-semibold text-gold-deep underline underline-offset-4">
             See the full menu
           </Link>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-8">
           {loading && <LoadingCards />}
           {error && <p>We couldn&apos;t load the sweets. Please refresh the page.</p>}
           {products?.length === 0 && <p>New sweets are coming soon.</p>}

@@ -21,7 +21,7 @@ export default function FloatingCartButton() {
     <Link
       href="/cart"
       aria-label={`Cart, ${countLabel}`}
-      className="fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-jaggery text-white shadow-counter md:right-8 md:bottom-8"
+      className="fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-jaggery text-cream shadow-counter ring-2 ring-cream md:right-8 md:bottom-8"
     >
       <CartIcon className="size-6" />
       {itemCount > 0 && (
