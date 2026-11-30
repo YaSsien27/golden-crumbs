@@ -1,87 +1,47 @@
 "use client";
 
 import { useState } from "react";
-import SearchBar from "@/components/menu/SearchBar";
-import CategoryTabs from "@/components/menu/CategoryTabs";
-import FilterToggle from "@/components/menu/FilterToggle";
-import ProductCard from "@/components/products/ProductCard";
+import SweetStage from "@/components/menu/SweetStage";
+import Container from "@/components/layout/Container";
 import ProductCardSkeleton from "@/components/products/ProductCardSkeleton";
-import AddToCartControls from "@/components/products/AddToCartControls";
-import { buttonClass } from "@/components/ui/buttonClass";
 import { useAsyncData } from "@/hooks/useAsyncData";
 import { getActiveProducts } from "@/services/productService";
-import { ALL_CATEGORIES, filterProducts, getCategories } from "@/lib/productFilters";
 
-const GRID_CLASS = "grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4";
-const FILTERS_ID = "menu-filters";
-const CARD_IMAGE_SIZES = "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw";
-
-// Search (with a filter button that shows the category tabs) and the grid of sweets.
+// One sweet at a time on a coloured stage, with thumbnails to switch between sweets.
 export default function MenuBrowser() {
   const { data: products, loading, error } = useAsyncData(getActiveProducts);
-  const [category, setCategory] = useState(ALL_CATEGORIES);
-  const [search, setSearch] = useState("");
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState(null);
 
-  if (loading) {
-    return (
-      <div aria-label="Loading sweets" className={GRID_CLASS}>
-        {[1, 2, 3, 4].map((n) => (
-          <ProductCardSkeleton key={n} className="h-80" />
-        ))}
-      </div>
-    );
-  }
+  if (loading) return <ProductCardSkeleton className="h-[calc(100svh-104px)] min-h-[520px] rounded-none md:h-[calc(100svh-60px)]" />;
 
-  if (error) return <p>We couldn&apos;t load the sweets. Please refresh the page.</p>;
+  if (error) return <Message>We couldn&apos;t load the sweets. Please refresh the page.</Message>;
 
-  if (products.length === 0) return <p>New sweets are coming soon.</p>;
+  if (products.length === 0) return <Message>New sweets are coming soon.</Message>;
 
-  const visibleProducts = filterProducts(products, { category, search });
+  // Show the chosen sweet, or the first one if none is chosen yet.
+  const selectedIndex = Math.max(
+    0,
+    products.findIndex((product) => product.id === selectedId),
+  );
+  const selected = products[selectedIndex];
 
-  function showAll() {
-    setCategory(ALL_CATEGORIES);
-    setSearch("");
+  function selectByOffset(offset) {
+    const count = products.length;
+    setSelectedId(products[(selectedIndex + offset + count) % count].id);
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <SearchBar
-        value={search}
-        onChange={setSearch}
-        action={
-          <FilterToggle
-            open={filtersOpen}
-            active={category !== ALL_CATEGORIES}
-            onToggle={() => setFiltersOpen((isOpen) => !isOpen)}
-            controlsId={FILTERS_ID}
-          />
-        }
-      />
-      <div id={FILTERS_ID} hidden={!filtersOpen}>
-        <CategoryTabs categories={getCategories(products)} selected={category} onSelect={setCategory} />
-      </div>
-
-      {visibleProducts.length === 0 ? (
-        <div className="py-10 text-center">
-          <p>No sweets match your search. Try another word or category.</p>
-          <button type="button" onClick={showAll} className={buttonClass({ variant: "secondary", className: "mt-4" })}>
-            Show all sweets
-          </button>
-        </div>
-      ) : (
-        <ul className={`mt-2 ${GRID_CLASS}`}>
-          {visibleProducts.map((product) => (
-            <li key={product.id}>
-              <ProductCard
-                product={product}
-                imageSizes={CARD_IMAGE_SIZES}
-                action={<AddToCartControls product={product} />}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <SweetStage
+      product={selected}
+      products={products}
+      onSelect={setSelectedId}
+      onNext={() => selectByOffset(1)}
+      onPrevious={() => selectByOffset(-1)}
+    />
   );
+}
+
+// The page is full width, so plain messages get the normal page margins.
+function Message({ children }) {
+  return <Container className="py-12">{children}</Container>;
 }

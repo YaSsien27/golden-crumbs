@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import TextField from "@/components/ui/TextField";
+import StageColorPicker from "@/components/admin/StageColorPicker";
 import { buttonClass } from "@/components/ui/buttonClass";
 import { labelClass } from "@/components/ui/inputClass";
 import { saveProduct, uploadProductImage } from "@/services/productService";
@@ -13,7 +14,7 @@ import { SectionTitle } from "@/components/ui/Headings";
 import FormError from "@/components/ui/FormError";
 
 // Add a new sweet (product = null) or edit an existing one.
-export default function ProductForm({ product, categories, onSaved, onCancel }) {
+export default function ProductForm({ product, onSaved, onCancel }) {
   const [values, setValues] = useState(() => toProductFormValues(product));
   const [photoFile, setPhotoFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(product?.image_url ?? null);
@@ -80,52 +81,12 @@ export default function ProductForm({ product, categories, onSaved, onCancel }) 
           min="1"
           inputMode="numeric"
         />
-        <TextField
-          id="product-category"
-          label="Category"
-          value={values.category}
-          onChange={setField("category")}
-          list="product-categories"
-          maxLength={FIELD_LIMITS.category}
-          hint="Pick an existing one or type a new one."
-        />
-        <TextField
-          id="product-shelf-life"
-          label="Stays fresh for (days)"
-          value={values.shelfLifeDays}
-          onChange={setField("shelfLifeDays")}
-          error={errors.shelfLifeDays}
-          type="number"
-          min="1"
-          inputMode="numeric"
-        />
       </div>
-      <datalist id="product-categories">
-        {categories.map((category) => (
-          <option key={category} value={category} />
-        ))}
-      </datalist>
 
       <TextField id="product-description" label="Description" value={values.description} onChange={setField("description")} multiline maxLength={FIELD_LIMITS.longText} />
       <TextField id="product-ingredients" label="Ingredients" value={values.ingredients} onChange={setField("ingredients")} multiline maxLength={FIELD_LIMITS.longText} />
-      <div className="grid gap-4 sm:grid-cols-2">
-        <TextField
-          id="product-allergens"
-          label="Allergens"
-          value={values.allergens}
-          onChange={setField("allergens")}
-          maxLength={FIELD_LIMITS.allergens}
-          hint="Separate with commas, e.g. nuts, eggs, dairy"
-        />
-        <TextField
-          id="product-serving"
-          label="Serving size"
-          value={values.servingSize}
-          onChange={setField("servingSize")}
-          maxLength={FIELD_LIMITS.servingSize}
-          placeholder="e.g. Box of 10"
-        />
-      </div>
+
+      <StageColorPicker value={values.stageColor} onChange={setField("stageColor")} sweetName={values.name} />
 
       <FormError>{saveError}</FormError>
 

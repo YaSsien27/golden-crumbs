@@ -9,7 +9,6 @@ import ConfirmButton from "@/components/ui/ConfirmButton";
 import { buttonClass } from "@/components/ui/buttonClass";
 import { useAsyncData } from "@/hooks/useAsyncData";
 import { deleteProduct, getAllProducts, setProductActive } from "@/services/productService";
-import { getCategories } from "@/lib/productFilters";
 import { formatPrice, formatShelfLife } from "@/lib/format";
 import { PageTitle } from "@/components/ui/Headings";
 import FormError from "@/components/ui/FormError";
@@ -67,7 +66,6 @@ export default function AdminProducts() {
         <ProductForm
           key={formProduct?.id ?? NEW_SWEET}
           product={formProduct}
-          categories={getCategories(products)}
           onSaved={handleSaved}
           onCancel={() => setEditing(null)}
         />

@@ -7,7 +7,7 @@ export default function QuantityStepper({ value, onChange, label, min = 1, max =
     <div
       role="group"
       aria-label={label}
-      className={`inline-flex h-11 items-center rounded-full border border-husk/30 bg-coconut ${className}`}
+      className={`inline-flex h-11 items-center rounded-full border border-husk/30 bg-coconut text-jaggery ${className}`}
     >
       <button
         type="button"

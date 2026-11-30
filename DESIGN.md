@@ -101,8 +101,19 @@ Mobile first. Design for a 375px-wide phone, then widen.
 On phones each step shows its photo above the text. Photos live in `public/hero.jpg` and
 `public/steps/` (order.jpg, baking.jpg, parcel.jpg); until added, a placeholder box shows.
 
-**Menu grid:** 2 columns on phones, 3 on tablets, 4 on desktop. Category tabs scroll
-sideways on mobile. The search bar sits above the tabs.
+**Menu stage:** a carousel. The selected sweet's photo sits big at the bottom centre, cut off
+by the bottom edge; the previous and next sweets peek in from the left and right edges (click
+one to switch); the rest wait off-screen. The sweet's name is a giant one-line uppercase title,
+with the price, "Add [name] to cart" and "Full details" under it. Previous / next buttons
+(name + round arrow) sit at each side. Switch with those, the arrow keys, a swipe, or a side photo.
+Switching: photos glide to their new places (0.9s), the stage colour fades, and the title letters
+rise in from a blur one after another (drop from above when going back). A photo that wraps
+from one side to the other appears in place instead of flying across.
+With "reduce motion" turned on, everything switches instantly. No autoplay.
+Best with cut-out photos (PNG, no background).
+The stage colour is picked per sweet in admin from a fixed list in `lib/stageColors.js`
+(Chocolate, Caramel, Cream, Gold, Berry, Pistachio), each with its own readable text colour.
+Search with a filter button sits above; the filter button shows the category tabs.
 
 **Checkout:** one column on mobile. On desktop, the form is on the left and a sticky order summary is on the right.
 

@@ -1,4 +1,3 @@
-import Container from "@/components/layout/Container";
 import MenuBrowser from "@/components/menu/MenuBrowser";
 
 export const metadata = {
@@ -7,10 +6,11 @@ export const metadata = {
 
 export default function MenuPage() {
   return (
-    <Container className="py-8 md:py-12">
+    <>
       {/* Hidden heading: screen readers still announce the page, but nothing shows on screen */}
       <h1 className="sr-only">Menu</h1>
+      {/* Full width: the stage fills the screen under the header, edge to edge */}
       <MenuBrowser />
-    </Container>
+    </>
   );
 }

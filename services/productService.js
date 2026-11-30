@@ -3,12 +3,13 @@ import { uniqueId } from "@/lib/uniqueId";
 
 const BUCKET = "product-images";
 
-// The fields a sweet card needs.
-const CARD_FIELDS = "id, name, price, category, image_url, shelf_life_days";
+// The fields the menu stage needs.
+const CARD_FIELDS =
+  "id, name, price, category, image_url, shelf_life_days, description, ingredients, allergens, stage_color";
 
 // Everything about a sweet (item page and admin).
 const ALL_FIELDS =
-  "id, name, price, category, image_url, shelf_life_days, description, ingredients, allergens, serving_size, is_active, created_at";
+  "id, name, price, category, image_url, shelf_life_days, description, ingredients, allergens, serving_size, stage_color, is_active, created_at";
 
 const FEATURED_COUNT = 4;
 
