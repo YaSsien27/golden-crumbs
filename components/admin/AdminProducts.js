@@ -5,9 +5,10 @@ import ProductForm from "@/components/admin/ProductForm";
 import ProductImage from "@/components/products/ProductImage";
 import Chip from "@/components/ui/Chip";
 import PageMessage from "@/components/ui/PageMessage";
+import ConfirmButton from "@/components/ui/ConfirmButton";
 import { buttonClass } from "@/components/ui/buttonClass";
 import { useAsyncData } from "@/hooks/useAsyncData";
-import { getAllProducts, setProductActive } from "@/services/productService";
+import { deleteProduct, getAllProducts, setProductActive } from "@/services/productService";
 import { getCategories } from "@/lib/productFilters";
 import { formatPrice, formatShelfLife } from "@/lib/format";
 import { PageTitle } from "@/components/ui/Headings";
@@ -31,6 +32,17 @@ export default function AdminProducts() {
     } catch {
       setActionError(`We couldn't update ${product.name}. Please try again.`);
     }
+  }
+
+  async function removeProduct(product) {
+    try {
+      await deleteProduct(product);
+    } catch (err) {
+      console.error("Delete sweet failed:", err); // the database's own reason, for debugging
+      throw new Error(`We couldn't delete ${product.name}. Please try again.`);
+    }
+    if (editing?.id === product.id) setEditing(null);
+    reload();
   }
 
   function handleSaved() {
@@ -101,10 +113,15 @@ export default function AdminProducts() {
                 <button
                   type="button"
                   onClick={() => toggleActive(product)}
-                  className={buttonClass({ variant: product.is_active ? "danger" : "secondary", size: "sm" })}
+                  className={buttonClass({ variant: "secondary", size: "sm" })}
                 >
                   {product.is_active ? "Hide" : "Show on menu"}
                 </button>
+                <ConfirmButton
+                  label="Delete"
+                  confirmLabel={`Yes, delete ${product.name}`}
+                  onConfirm={() => removeProduct(product)}
+                />
               </div>
             </li>
           ))}

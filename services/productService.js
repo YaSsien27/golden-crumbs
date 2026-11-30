@@ -66,6 +66,24 @@ export async function setProductActive(id, isActive) {
   if (error) throw error;
 }
 
+// Deletes a sweet for good. Past orders keep its name and price (see supabase/004).
+// Its photo is removed too; if that fails, the sweet is still deleted.
+export async function deleteProduct(product) {
+  const { error } = await supabase.from("products").delete().eq("id", product.id);
+  if (error) throw error;
+
+  const imagePath = getImagePath(product.image_url);
+  if (imagePath) await supabase.storage.from(BUCKET).remove([imagePath]);
+}
+
+// The file name inside the photo bucket, taken from its public web address.
+function getImagePath(imageUrl) {
+  if (!imageUrl) return null;
+  const marker = `/${BUCKET}/`;
+  const start = imageUrl.indexOf(marker);
+  return start === -1 ? null : imageUrl.slice(start + marker.length);
+}
+
 // Uploads a photo and returns its public web address.
 export async function uploadProductImage(imageBlob) {
   const path = `${uniqueId()}.jpg`;
